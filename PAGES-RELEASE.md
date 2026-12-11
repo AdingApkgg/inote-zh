@@ -35,3 +35,5 @@
 [上一轮部署](https://github.com/AdingApkgg/inote-zh/actions/runs/48855154265) 已验包，Pages 同步在官方 action 的 10 分钟上限被取消。工作流新增 `deploy_wait_minutes`，用同一公共 API 最多等待 45 分钟；仍使用[同一产物](https://github.com/AdingApkgg/adx-dl/actions/runs/48793152148)，目录快照 `bab6ff8a2661570504def312737889d400025c5d9d54bcc119888a54bd7328c3` 不变。
 
 [上一轮部署](https://github.com/AdingApkgg/inote-zh/actions/runs/48855154265) 已验包，Pages 同步在官方 action 的 10 分钟上限被取消；随后的 dispatch 因工作流表达式不支持算术被拒绝，未创建任务（run 48864015840）。现由 prepare 作业计算超时，用同一公共 API 最多等待 45 分钟；仍使用[同一产物](https://github.com/AdingApkgg/adx-dl/actions/runs/48793152148)，目录快照 `bab6ff8a2661570504def312737889d400025c5d9d54bcc119888a54bd7328c3` 不变。
+
+[上一轮](https://github.com/AdingApkgg/inote-zh/actions/runs/48864462030) 已验包，但创建部署的请求体为空被 GitHub 拒绝，未产生部署。已修正请求体并通过本地桩测试；仍使用[同一产物](https://github.com/AdingApkgg/adx-dl/actions/runs/48793152148)，目录快照 `bab6ff8a2661570504def312737889d400025c5d9d54bcc119888a54bd7328c3` 不变，最多等待 Pages 同步 45 分钟。
