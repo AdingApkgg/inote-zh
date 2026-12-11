@@ -42,6 +42,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      deploy_timeout_minutes: ${{ steps.validate_wait.outputs.deploy_timeout_minutes }}
     permissions:
       contents: read
     env:
@@ -59,6 +60,7 @@ jobs:
           fi
 
       - name: Validate the Pages wait budget
+        id: validate_wait
         env:
           WAIT_MINUTES: ${{ inputs.deploy_wait_minutes }}
         run: |
@@ -67,6 +69,7 @@ jobs:
             echo '::error::deploy_wait_minutes must be an integer from 10 to 60.'
             exit 1
           fi
+          printf 'deploy_timeout_minutes=%s\n' "$((wait + 10))" >> "$GITHUB_OUTPUT"
 
       - name: Checkout the target's verifier (never the source build tree)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -122,7 +125,7 @@ jobs:
     if: inputs.deploy
     needs: prepare
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ fromJson(inputs.deploy_wait_minutes || '10') + 10 }}
+    timeout-minutes: ${{ fromJson(needs.prepare.outputs.deploy_timeout_minutes) }}
     permissions:
       pages: write
       id-token: write
