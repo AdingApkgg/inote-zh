@@ -152,8 +152,10 @@ jobs:
           repo=$GITHUB_REPOSITORY
           request="$RUNNER_TEMP/inote-pages-deployment-request.json"
           response="$RUNNER_TEMP/inote-pages-deployment.json"
+          # actions/deploy-pages calls core.getIDToken() without an audience: the default
+          # audience is the repository owner (https://github.com/<owner>).
           oidc_token=$(curl -fsSL --retry 3 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api%3A%2F%2FAzureADTokenExchange" | jq -er .value)
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er .value)
           jq -n --argjson artifact_id "$ARTIFACT_ID" --arg pages_build_version "$GITHUB_SHA" \
             --arg oidc_token "$oidc_token" '{artifact_id:$artifact_id, pages_build_version:$pages_build_version, oidc_token:$oidc_token}' > "$request"
           jq -e --arg sha "$GITHUB_SHA" '(.artifact_id|type)=="number" and .pages_build_version==$sha and (.oidc_token|type)=="string" and (.oidc_token|length)>0' "$request" > /dev/null
